@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Inbound",
+  "version": "1.0.0",
+  "description": "A blank new tab showing only the articles in your \"inbound\" bookmark folder.",
+  "permissions": ["bookmarks"],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}

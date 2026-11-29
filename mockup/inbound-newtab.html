@@ -1,0 +1,112 @@
+<meta charset="utf-8">
+<title>Inbound New Tab</title>
+<style>
+  /* Layout: flat white or black field following the system theme; one invisible centered scroll window, ten rows tall. */
+:root {
+    --bg: #ffffff;
+    --fg: #202124;
+    --muted: #6b7075;
+    --faint: #a2a7ac;
+    --col: 560px;
+    --rows: 10;
+    --row-h: 50px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #000000; --fg: #e8eaed; --muted: #9aa0a6; --faint: #5f6368; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #000000; --fg: #e8eaed; --muted: #9aa0a6; --faint: #5f6368; color-scheme: dark;
+  }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Invisible, centered scroll window: ten rows tall, scrolls internally, no scrollbar. */
+.wrap {
+  width: 100%;
+  max-width: var(--col);
+  box-sizing: border-box;
+  padding-inline: 16px;
+  max-height: calc(var(--rows) * var(--row-h));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.wrap::-webkit-scrollbar { display: none; }
+
+ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+li { margin: 0; }
+
+a.row {
+  display: block;
+  box-sizing: border-box;
+  height: var(--row-h);
+  padding: 7px 10px;
+  margin-inline: -10px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+a.row:focus-visible { outline: none; }
+
+.text { min-width: 0; }
+.title {
+  display: block;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta .d { color: var(--faint); }
+
+.empty {
+  color: var(--faint);
+  font-size: 13px;
+  padding: 7px 0;
+}
+</style>
+
+<div class="wrap">
+  <ol>
+    <li><a class="row" href="#"><span class="text"><span class="title">The Bitter Lesson</span><span class="meta">incompleteideas.net <span class="d">· 2d</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">How to Do Great Work</span><span class="meta">paulgraham.com <span class="d">· 2d</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">Scaling Laws for Neural Language Models</span><span class="meta">arxiv.org <span class="d">· 3d</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">Why the Novel Matters in an Age of Infinite Content</span><span class="meta">thenewatlantis.com <span class="d">· 4d</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">What Is ChatGPT Doing … and Why Does It Work?</span><span class="meta">writings.stephenwolfram.com <span class="d">· 5d</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">Notes on the Synthesis of Form</span><span class="meta">press.princeton.edu <span class="d">· 6d</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">The Lonely Death of Jonathan Keane</span><span class="meta">longreads.com <span class="d">· 1w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">A Mathematician's Lament</span><span class="meta">maa.org <span class="d">· 1w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">In Praise of Idleness</span><span class="meta">zpub.com <span class="d">· 1w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">Reflections on Trusting Trust</span><span class="meta">cs.cmu.edu <span class="d">· 2w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">The Case Against Education, Ten Years Later</span><span class="meta">bryancaplan.substack.com <span class="d">· 2w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">Attention Is All You Need</span><span class="meta">arxiv.org <span class="d">· 2w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">The Last Question</span><span class="meta">physics.princeton.edu <span class="d">· 3w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">Fifty Years of Software Engineering, and Still No Silver Bullet</span><span class="meta">cs.unc.edu <span class="d">· 3w</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">Design Is a Job</span><span class="meta">abookapart.com <span class="d">· 1mo</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">On the Shortness of Life</span><span class="meta">gutenberg.org <span class="d">· 1mo</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">How to Read a Book</span><span class="meta">fs.blog <span class="d">· 1mo</span></span></span></a></li>
+    <li><a class="row" href="#"><span class="text"><span class="title">The Tyranny of Structurelessness</span><span class="meta">jofreeman.com <span class="d">· 1mo</span></span></span></a></li>
+  </ol>
+</div>
