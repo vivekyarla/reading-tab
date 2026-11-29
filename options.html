@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inbound options</title>
+  <link rel="stylesheet" href="newtab.css">
+  <style>
+    body { display: block; overflow: auto; }
+    .opts { max-width: 460px; margin: 12vh auto; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; line-height: 1.5; }
+    h1 { font-size: 15px; font-weight: 600; margin: 0; }
+    p { margin: 0; color: var(--muted); font-size: 13px; }
+    input { width: 100%; box-sizing: border-box; font: inherit; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--faint); padding: 6px 0; outline: none; }
+    input:focus { border-bottom-color: var(--fg); }
+    button { font: inherit; font-weight: 600; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; }
+    button:hover { opacity: 0.7; }
+    .row2 { display: flex; gap: 16px; align-items: baseline; }
+    #status, #importStatus { color: var(--muted); font-size: 12px; }
+    kbd { font: inherit; color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="opts">
+    <h1>Inbound</h1>
+    <section>
+      <p>Reading key (READING_TOKEN on vivekyarla.com):</p>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="paste the key">
+      <div class="row2" style="margin-top:10px"><button id="save">Save</button><span id="status"></span></div>
+    </section>
+    <section>
+      <p>Add the page you're on: click the toolbar button, press <kbd>⌥⇧I</kbd>, or right-click a page or link → Add to Inbound. Change the shortcut at chrome://extensions/shortcuts.</p>
+    </section>
+    <section>
+      <p>Move the "inbound" bookmarks folder into the queue (it skips anything already there or already reviewed; the bookmarks stay put):</p>
+      <div class="row2" style="margin-top:10px"><button id="import">Import bookmarks</button><span id="importStatus"></span></div>
+    </section>
+  </div>
+  <script src="api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

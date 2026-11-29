@@ -1,10 +1,21 @@
 {
   "manifest_version": 3,
   "name": "Inbound",
-  "version": "1.0.0",
-  "description": "A blank new tab showing only the articles in your \"inbound\" bookmark folder.",
-  "permissions": ["bookmarks"],
+  "version": "2.0.0",
+  "description": "A blank new tab showing only your reading queue.",
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus", "bookmarks"],
+  "host_permissions": ["https://vivekyarla.com/*"],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
-  }
+  },
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Add to Inbound" },
+  "options_page": "options.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+I", "mac": "Alt+Shift+I" },
+      "description": "Add this page to Inbound"
+    }
+  },
+  "icons": { "128": "icon-128.png" }
 }

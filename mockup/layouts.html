@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Inbound — two layouts</title>
+<link rel="stylesheet" href="../newtab.css">
+<style>
+  body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; overflow: auto; padding: 0 40px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .wrap { max-height: none; }
+  h2 { font: 600 13px -apple-system, sans-serif; color: var(--muted); margin: 0; }
+  .label { font-size: 11px; color: var(--faint); letter-spacing: 0.04em; text-transform: uppercase; padding: 10px 0 4px; }
+</style>
+<div class="col"><h2>A · one list, newest first (today's look)</h2><div class="wrap"><ol id="a"></ol></div></div>
+<div class="col"><h2>B · "up next" (three you pick) above the rest</h2><div class="wrap"><ol id="b"></ol></div></div>
+<script>
+  const rows = [
+    ['Handing over humanity','writingruxandrabio.com','1d'],["Jared Kushner's Wars",'nymag.com','2d'],
+    ['Superintelligence is Arriving','x.com','3d'],['Bumbition','noahpinion.blog','4d'],
+    ['Love Anyway','themarginalian.org','6d'],["The Markets Aren't Alright",'benjaminfspector.com','1mo'],
+    ['Effective Startup Ideation','benjaminfspector.com','1mo'],['The Dostoevskian Moment','palladiummag.com','2mo'],
+  ];
+  const li = ([t,h,d]) => `<li><div class="row"><span class="text"><span class="title">${t}</span><span class="meta">${h}<span class="d"> · ${d}</span></span></span></div></li>`;
+  document.getElementById('a').innerHTML = rows.map(li).join('');
+  const next = [rows[1], rows[5], rows[0]];
+  document.getElementById('b').innerHTML =
+    '<li class="label">up next</li>' + next.map(li).join('') +
+    '<li class="label">everything else</li>' + rows.filter(r => !next.includes(r)).map(li).join('');
+</script>
